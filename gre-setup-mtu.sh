@@ -1,4 +1,4 @@
-
+```bash
 #!/bin/bash
 
 # ==========================================
@@ -53,6 +53,7 @@ echo -e "  ${GREEN}1)${NC} Setup GRE Tunnel ${YELLOW}→ Iran Server${NC}"
 echo -e "  ${GREEN}2)${NC} Setup GRE Tunnel ${YELLOW}→ Outside Server (with Key)${NC}"
 echo -e "  ${RED}3)${NC} Complete Remove ${YELLOW}→ Delete everything${NC}"
 echo
+
 read -r -p "Enter your choice [1-3]: " choice
 
 # ==========================================
@@ -86,10 +87,7 @@ validate_mtu() {
     local mtu=$1
 
     [[ "$mtu" =~ ^[0-9]+$ ]] || return 1
-
-    # Limit digit length to avoid arithmetic overflow
     (( ${#mtu} <= 4 )) || return 1
-
     (( 10#$mtu >= 1280 && 10#$mtu <= 9000 )) || return 1
 
     return 0
@@ -111,7 +109,6 @@ get_mtu() {
 
     while true; do
         read -r -p "Enter MTU [${DEFAULT_MTU}]: " MTU
-
         MTU=${MTU:-$DEFAULT_MTU}
 
         if validate_mtu "$MTU"; then
@@ -141,7 +138,7 @@ generate_key() {
 }
 
 # ==========================================
-# Decode Connection Key
+# Decode Connection Key (FIXED)
 # ==========================================
 
 decode_key() {
@@ -156,7 +153,7 @@ decode_key() {
     decoded=$(
         printf '%s' "$key" |
         rev |
-        tr '-_' '+/' |
+        tr '_-' '/+' |
         base64 -d 2>/dev/null
     ) || return 1
 
@@ -164,18 +161,16 @@ decode_key() {
 
     IFS='|' read -r local_ip remote_ip salt mtu extra <<< "$decoded"
 
-    # Validate key structure
     [[ "$salt" == "GRE2025" ]] || return 1
     [[ -z "$extra" ]] || return 1
 
-    # Support old keys
     mtu=${mtu:-$DEFAULT_MTU}
 
     validate_ip "$local_ip" || return 1
     validate_ip "$remote_ip" || return 1
     validate_mtu "$mtu" || return 1
 
-    printf '%s %s %s\n' "$local_ip" "$remote_ip" "$((10#$mtu))"
+    printf '%s %s %s\n" "$local_ip" "$remote_ip" "$((10#$mtu))"
 }
 
 # ==========================================
@@ -264,7 +259,6 @@ EOF
 case "$choice" in
 
 1)
-
     echo
     echo -e "${CYAN}══════════════════════════════════════${NC}"
     echo -e "${BOLD}       GRE Setup - Iran Server${NC}"
@@ -285,7 +279,6 @@ case "$choice" in
         exit 1
     fi
 
-    # Get MTU
     get_mtu
 
     echo
@@ -337,7 +330,6 @@ case "$choice" in
 # ==========================================
 
 2)
-
     echo
     echo -e "${CYAN}══════════════════════════════════════${NC}"
     echo -e "${BOLD}       GRE Setup - Outside Server${NC}"
@@ -391,7 +383,6 @@ case "$choice" in
     else
         ping -6 -c 4 fd00:1::1
     fi
-
     ;;
 
 # ==========================================
@@ -399,7 +390,6 @@ case "$choice" in
 # ==========================================
 
 3)
-
     echo
     echo -e "${RED}══════════════════════════════════════${NC}"
     echo -e "${BOLD}       Complete GRE Removal${NC}"
@@ -434,16 +424,14 @@ case "$choice" in
     echo -e "${GREEN}✓ GRE Tunnel removed successfully.${NC}"
     echo -e "${GREEN}✓ Systemd service removed.${NC}"
     echo -e "${GREEN}✓ GRE interface removed.${NC}"
-
     ;;
 
 *)
-
     echo -e "${RED}Invalid option! Please choose 1, 2 or 3.${NC}"
     exit 1
     ;;
-
 esac
 
 echo
 echo -e "${CYAN}Done.${NC}"
+```
