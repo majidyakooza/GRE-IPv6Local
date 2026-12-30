@@ -49,11 +49,11 @@ clear
 
 echo -e "${CYAN}"
 echo "╔════════════════════════════════════════════╗"
-echo "║          GRE-IPv6Local Manager             ║"
-echo "║           Forked by majidyakooza            ║"
+echo "║           GRE-IPv6Local Manager            ║"
+echo "║          Forked by majidyakooza            ║"
 echo "║                                            ║"
-echo "║     Persistent • Key-based • MTU Support    ║"
-echo "║            Fixed Decode Version            ║"
+echo "║    Persistent • Key-based • MTU Support    ║"
+echo "║          with Custom MTU Support           ║"
 echo "╚════════════════════════════════════════════╝"
 echo -e "${NC}"
 
@@ -119,7 +119,7 @@ get_mtu() {
 
     echo
     echo -e "Default MTU: ${GREEN}${DEFAULT_MTU}${NC}"
-    echo -e "Allowed MTU: ${YELLOW}1280 - 9000${NC}"
+    echo -e "Allowed MTU: ${YELLOW}1280 - 1500${NC}"
     echo
 
     while true; do
