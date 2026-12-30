@@ -54,5 +54,6 @@ It completely removes the tunnel, service, and all traces.
 ---
 
 <p align="center">
-  <b>Made with ❤️ Forked by MajidYakooza</b>
+  <b>ساخته شده با ❤️ توسط EliasVPN</b><br>
+  <b>Forked by MajidYakooza</b>
 </p>
