@@ -10,7 +10,6 @@
 
 [![Bash](https://img.shields.io/badge/Bash-4%2B-green?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
 [![Platform](https://img.shields.io/badge/Platform-Linux-orange?style=for-the-badge&logo=linux&logoColor=white)]()
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 ### ✨ ویژگی‌ها
 
@@ -23,8 +22,14 @@
 
 ### ⚡ نصب سریع با یک دستور
 
+<b>تنظیم استاندارد MTU – ۱۴۷۶</b>
 ```bash
 bash <(curl -sL https://raw.githubusercontent.com/majidyakooza/GRE-IPv6Local/main/gre-setup.sh)
+```
+
+<b>پیکربندی دستی MTU</b>
+```bash
+bash <(curl -sL https://raw.githubusercontent.com/majidyakooza/GRE-IPv6Local/main/gre-setup-mtu.sh)
 ```
 
 ### 🖥️ نحوه استفاده
