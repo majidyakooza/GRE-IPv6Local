@@ -23,8 +23,8 @@ clear
 
 echo -e "${CYAN}"
 echo "╔════════════════════════════════════════════╗"
-echo "║       GRE-IPv6Local - Forked by             ║
-║              majidyakooza                   ║"
+echo "║       GRE-IPv6Local - Forked by            ║"
+echo "║              majidyakooza                  ║"
 echo "║     Persistent • Key-based • Easy Setup    ║"
 echo "╚════════════════════════════════════════════╝"
 echo -e "${NC}"
