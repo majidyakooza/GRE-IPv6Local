@@ -22,7 +22,7 @@
 
 ### ⚡ One-Command Installation
 
-b>Standard MTU Setup – 1476</b>
+<b>Standard MTU Setup – 1476</b>
 ```bash
 bash <(curl -sL https://raw.githubusercontent.com/majidyakooza/GRE-IPv6Local/main/gre-setup.sh)
 ```
