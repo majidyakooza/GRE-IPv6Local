@@ -54,6 +54,6 @@ bash <(curl -sL https://raw.githubusercontent.com/20elias01/GRE-IPv6Local/main/g
 ---
 
 <p align="center">
-  <b>ساخته شده با ❤️ توسط EliasVPN</b>
+  <b>ساخته شده با ❤️ توسط EliasVPN</b><br>
   <b>Forked by MajidYakooza</b>
 </p>
