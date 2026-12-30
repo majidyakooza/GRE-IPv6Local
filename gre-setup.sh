@@ -13,7 +13,6 @@ CYAN='\033[0;36m'
 PURPLE='\033[0;35m'
 NC='\033[0m'
 BOLD='\033[1m'
-
 # Check root
 if [[ $EUID -ne 0 ]]; then
    echo -e "${RED}Error: This script must be run as root${NC}"
@@ -24,11 +23,11 @@ clear
 
 echo -e "${CYAN}"
 echo "╔════════════════════════════════════════════╗"
-echo "║         GRE-IPv6Local - EliasVPN           ║"
+echo "║       GRE-IPv6Local - Forked by             ║
+║              majidyakooza                   ║"
 echo "║     Persistent • Key-based • Easy Setup    ║"
 echo "╚════════════════════════════════════════════╝"
 echo -e "${NC}"
-
 echo -e "${BOLD}Please select an option:${NC}"
 echo
 echo -e "  ${GREEN}1)${NC}  Setup GRE Tunnel  ${YELLOW}→ Iran Server${NC}"
@@ -37,7 +36,6 @@ echo -e "  ${RED}3)${NC}  Complete Remove   ${YELLOW}→ Delete everything${NC}"
 echo
 echo -n -e "${BOLD}Enter your choice [1-3]: ${NC}"
 read choice
-
 # Validate IP
 validate_ip() {
     local ip=$1
@@ -50,28 +48,26 @@ generate_key() {
     local remote_ip=$2
     echo -n "${local_ip}|${remote_ip}|GRE2025" | base64 | sed 's/+/-/g; s/\//_/g' | rev
 }
-
 # Decode key
 decode_key() {
     local key=$1
     local decoded
     decoded=$(echo "$key" | rev | sed 's/-/+/g; s/_/\//g' | base64 -d 2>/dev/null)
-    
+
     if [[ $? -ne 0 || -z "$decoded" ]]; then
         return 1
     fi
-    
+
     local local_ip=$(echo "$decoded" | cut -d'|' -f1)
     local remote_ip=$(echo "$decoded" | cut -d'|' -f2)
     local salt=$(echo "$decoded" | cut -d'|' -f3)
-    
+
     if [[ "$salt" != "GRE2025" ]] || ! validate_ip "$local_ip" || ! validate_ip "$remote_ip"; then
         return 1
     fi
-    
+
     echo "$local_ip $remote_ip"
 }
-
 # Create systemd service
 create_service() {
     local local_ip=$1
@@ -83,13 +79,12 @@ create_service() {
 Description=GRE Tunnel gre1
 After=network-online.target
 Wants=network-online.target
-
 [Service]
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/sbin/ip tunnel add gre1 mode gre local ${local_ip} remote ${remote_ip} ttl 255
 ExecStart=/sbin/ip -6 addr add ${ipv6_addr}/64 dev gre1
-ExecStart=/sbin/ip link set gre1 mtu 1500
+ExecStart=/sbin/ip link set gre1 mtu 1476
 ExecStart=/sbin/ip link set gre1 up
 ExecStop=/sbin/ip link set gre1 down
 ExecStop=/sbin/ip tunnel del gre1
@@ -102,7 +97,6 @@ EOF
     systemctl enable gre1.service > /dev/null 2>&1
     systemctl restart gre1.service
 }
-
 case $choice in
     1)
         echo
@@ -117,7 +111,6 @@ case $choice in
             echo -e "${RED}Invalid IP address!${NC}"
             exit 1
         fi
-
         echo -n -e "Enter ${BOLD}Outside (Remote)${NC} IP: "
         read REMOTE_IP
         if ! validate_ip "$REMOTE_IP"; then
@@ -130,14 +123,12 @@ case $choice in
         echo -e "  Local  : ${GREEN}${LOCAL_IP}${NC}"
         echo -e "  Remote : ${GREEN}${REMOTE_IP}${NC}"
         echo -e "  IPv6   : ${GREEN}fd00:1::1/64${NC}"
-
         ip link set gre1 down 2>/dev/null
         ip tunnel del gre1 2>/dev/null
 
         create_service "$LOCAL_IP" "$REMOTE_IP" "fd00:1::1"
 
         KEY=$(generate_key "$LOCAL_IP" "$REMOTE_IP")
-
         echo
         echo -e "${GREEN}✓ GRE Tunnel successfully created and enabled!${NC}"
         echo -e "${GREEN}✓ It will persist after reboot.${NC}"
@@ -154,7 +145,6 @@ case $choice in
         echo -e "${GREEN}Destination IPv6 (Outside side): ${CYAN}fd00:1::2${NC}"
         echo
         ;;
-
     2)
         echo
         echo -e "${CYAN}══════════════════════════════════════${NC}"
@@ -170,7 +160,6 @@ case $choice in
             echo -e "${RED}Invalid or corrupted key!${NC}"
             exit 1
         fi
-
         IRAN_IP=$(echo $DECODED | awk '{print $1}')
         OUTSIDE_IP=$(echo $DECODED | awk '{print $2}')
 
@@ -185,7 +174,6 @@ case $choice in
         echo
 
         echo -e "${YELLOW}Creating tunnel...${NC}"
-
         ip link set gre1 down 2>/dev/null
         ip tunnel del gre1 2>/dev/null
 
@@ -199,7 +187,6 @@ case $choice in
         echo -e "${YELLOW}Testing connection (4 packets)...${NC}"
         ping6 -c 4 fd00:1::1
         ;;
-
     3)
         echo
         echo -e "${RED}══════════════════════════════════════${NC}"
@@ -210,7 +197,6 @@ case $choice in
         echo -e "${YELLOW}Stopping and disabling service...${NC}"
         systemctl stop gre1.service 2>/dev/null
         systemctl disable gre1.service 2>/dev/null
-
         echo -e "${YELLOW}Removing service file...${NC}"
         rm -f /etc/systemd/system/gre1.service
         systemctl daemon-reload
@@ -224,7 +210,6 @@ case $choice in
         echo -e "${GREEN}✓ GRE Tunnel completely removed.${NC}"
         echo -e "${GREEN}✓ No residual files or interfaces left.${NC}"
         ;;
-
     *)
         echo -e "${RED}Invalid option!${NC}"
         exit 1
